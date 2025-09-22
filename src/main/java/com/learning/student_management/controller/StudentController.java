@@ -35,4 +35,25 @@ public class StudentController {
                 .data(newStudent)
                 .build());
     }
+
+    @PutMapping("/{studentId}")
+    public ResponseEntity<ResponseDTO> updateStudent(@RequestBody StudentDTO studentDTO , @PathVariable Long studentId){
+        StudentDTO updatedStudent = studentService.updateStudent(studentId , studentDTO);
+        return ResponseEntity.ok(ResponseDTO.builder()
+                .statusCode("200")
+                .statusMessage("Success")
+                .data(updatedStudent)
+                .build());
+    }
+
+    @DeleteMapping("/{studentId}")
+    public ResponseEntity<ResponseDTO> deleteStudentById(@PathVariable Long studentId){
+        StudentDTO deletedStudent = studentService.deleteStudentById(studentId);
+        return ResponseEntity.ok(ResponseDTO.builder()
+                .statusCode("200")
+                .statusMessage("Student with id " + studentId + " deleted successfully")
+                .data(deletedStudent)
+                .build());
+
+    }
 }
